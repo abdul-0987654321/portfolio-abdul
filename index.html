@@ -880,10 +880,31 @@ body::after{
   .ef::after{animation:none;display:none;}
 }
 </style>
+
+<style id="cursorfx">
+@media(hover:hover) and (pointer:fine){
+  #curGlow,#curDot{position:fixed;top:0;left:0;z-index:9998;pointer-events:none;will-change:transform;}
+  #curGlow{
+    width:320px;height:320px;margin:-160px 0 0 -160px;border-radius:50%;
+    background:radial-gradient(circle,rgba(212,175,55,.13),rgba(212,175,55,.05) 42%,transparent 68%);
+    filter:blur(6px);opacity:0;transition:opacity .5s ease;
+  }
+  #curDot{
+    width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;
+    background:var(--gold);box-shadow:0 0 14px rgba(212,175,55,.85);
+    opacity:0;transition:opacity .35s ease,width .25s var(--ease),height .25s var(--ease),margin .25s var(--ease),background .25s;
+  }
+  body.cur-on #curGlow,body.cur-on #curDot{opacity:1;}
+  body.cur-link #curDot{width:34px;height:34px;margin:-17px 0 0 -17px;background:rgba(212,175,55,.22);box-shadow:0 0 22px rgba(212,175,55,.5);}
+}
+@media(prefers-reduced-motion:reduce){#curGlow,#curDot{display:none;}}
+</style>
 </head>
 <body>
 
 <canvas id="pc"></canvas>
+<div id="curGlow"></div>
+<div id="curDot"></div>
 <button id="gtop" title="Back to top" id="gtop">↑</button>
 
 <!-- ═══════════════════════ NAVBAR ═══════════════════════ -->
@@ -1722,7 +1743,29 @@ function sendChat(){
     c.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
   },{passive:true});
 })();
+
+/* -- cursor trail -- */
+(function(){
+  if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  const g=document.getElementById('curGlow'),d=document.getElementById('curDot');
+  if(!g||!d)return;
+  let tx=innerWidth/2,ty=innerHeight/2,gx=tx,gy=ty,dx=tx,dy=ty;
+  addEventListener('mousemove',e=>{
+    tx=e.clientX;ty=e.clientY;document.body.classList.add('cur-on');
+    const h=e.target.closest&&e.target.closest('a,button,.chip,.scard,.pcard,.dmcard,.ccard,input,select,textarea');
+    document.body.classList.toggle('cur-link',!!h);
+  },{passive:true});
+  addEventListener('mouseleave',()=>document.body.classList.remove('cur-on'));
+  (function loop(){
+    gx+=(tx-gx)*0.09; gy+=(ty-gy)*0.09;
+    dx+=(tx-dx)*0.3;  dy+=(ty-dy)*0.3;
+    g.style.transform='translate3d('+gx+'px,'+gy+'px,0)';
+    d.style.transform='translate3d('+dx+'px,'+dy+'px,0)';
+    requestAnimationFrame(loop);
+  })();
+})();
 </script>
+
 
 </body>
 </html>
