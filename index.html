@@ -765,6 +765,121 @@ img,video,canvas{max-width:100%;}
   *{animation-duration:.01ms!important;transition-duration:.01ms!important;}
 }
 </style>
+
+<style id="feel">
+/* ═══ LIVING BACKGROUND ═══ */
+body::before{
+  content:'';position:fixed;inset:-20%;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(42% 38% at 20% 24%,rgba(212,175,55,.085),transparent 62%),
+    radial-gradient(38% 42% at 78% 18%,rgba(0,0,170,.16),transparent 64%),
+    radial-gradient(44% 40% at 62% 82%,rgba(212,175,55,.06),transparent 66%);
+  filter:blur(22px);
+  animation:aurora 26s ease-in-out infinite alternate;
+}
+@keyframes aurora{
+  0%{transform:translate3d(0,0,0) scale(1);}
+  50%{transform:translate3d(-3%,2.5%,0) scale(1.08);}
+  100%{transform:translate3d(3%,-2%,0) scale(1.04);}
+}
+body::after{
+  content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background:
+    linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px) 0 0/100% 56px,
+    linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px) 0 0/56px 100%;
+  mask-image:radial-gradient(70% 55% at 50% 30%,#000 10%,transparent 80%);
+  -webkit-mask-image:radial-gradient(70% 55% at 50% 30%,#000 10%,transparent 80%);
+}
+
+/* ═══ CURSOR GLOW BEHIND CARDS ═══ */
+.scard,.pcard,.dmcard,.ccard{position:relative;isolation:isolate;}
+.scard::before,.pcard::before,.dmcard::before,.ccard::before{
+  content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;opacity:0;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(212,175,55,.16),transparent 62%);
+  transition:opacity .45s var(--ease);
+}
+.scard:hover::before,.pcard:hover::before,.dmcard:hover::before,.ccard:hover::before{opacity:1;}
+.scard:hover,.pcard:hover,.dmcard:hover,.ccard:hover{
+  border-color:rgba(212,175,55,.34)!important;
+  box-shadow:0 26px 60px rgba(0,0,0,.6),0 0 0 1px rgba(212,175,55,.16),0 0 46px rgba(212,175,55,.1)!important;
+}
+
+/* ═══ HERO TYPING LINE ═══ */
+.hrole{
+  background:linear-gradient(94deg,var(--gold),#f3dd8b 40%,var(--gold-l));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  font-weight:600;letter-spacing:.02em;
+}
+#cblink{
+  display:inline-block;width:2px;height:1em;margin-left:3px;vertical-align:-2px;
+  background:var(--gold);box-shadow:0 0 10px rgba(212,175,55,.9);
+  animation:cbl .9s steps(1) infinite;-webkit-text-fill-color:initial;
+}
+@keyframes cbl{0%,49%{opacity:1}50%,100%{opacity:0}}
+.hbadge .bdot{box-shadow:0 0 0 0 rgba(80,220,130,.6);animation:pulseDot 2.4s infinite;}
+@keyframes pulseDot{0%{box-shadow:0 0 0 0 rgba(80,220,130,.5)}70%{box-shadow:0 0 0 9px rgba(80,220,130,0)}100%{box-shadow:0 0 0 0 rgba(80,220,130,0)}}
+
+/* ═══ SKILLS: new look ═══ */
+#expertise .egrid{gap:22px 56px;}
+.erow{
+  background:rgba(255,255,255,.015);border:1px solid var(--bord2);
+  border-radius:13px;padding:15px 18px 17px;
+  transition:transform .4s var(--ease),border-color .4s,background .4s,box-shadow .4s;
+}
+.erow:hover{
+  transform:translateY(-4px);background:rgba(212,175,55,.045);
+  border-color:rgba(212,175,55,.3);box-shadow:0 14px 34px rgba(0,0,0,.45);
+}
+.ebg{height:7px!important;border-radius:20px;background:rgba(255,255,255,.06)!important;overflow:hidden;}
+.ef{
+  border-radius:20px;position:relative;overflow:hidden;
+  background:linear-gradient(90deg,var(--gold-d),var(--gold),#f6e49a)!important;
+  box-shadow:0 0 18px rgba(212,175,55,.45);
+}
+.ef::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.55) 50%,transparent 80%);
+  transform:translateX(-120%);animation:shine 2.8s ease-in-out infinite;
+}
+@keyframes shine{0%{transform:translateX(-120%)}60%,100%{transform:translateX(220%)}}
+.ep{font-family:var(--fm);color:var(--gold)!important;}
+
+/* ═══ SECTION HEADINGS ═══ */
+.sh em{
+  background:linear-gradient(100deg,var(--gold),#f6e49a 45%,var(--gold-d));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.tag{position:relative;}
+
+/* marquee */
+.mqi{transition:color .25s,transform .25s var(--ease);}
+.mqi:hover{color:var(--gold);transform:translateY(-1px);}
+
+/* project thumbs */
+.pthumb{position:relative;}
+.pthumb::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(13,15,18,.72),transparent 55%);
+  opacity:.9;transition:opacity .45s var(--ease);
+}
+.pcard:hover .pthumb::after{opacity:.45;}
+
+/* demo cards */
+.dmvid::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  box-shadow:inset 0 -40px 60px -40px rgba(0,0,0,.9);
+}
+
+@media(max-width:760px){
+  body::after{opacity:.3;}
+  .scard:hover,.pcard:hover,.dmcard:hover{transform:none;}
+  .erow:hover{transform:none;}
+}
+@media(prefers-reduced-motion:reduce){
+  body::before{animation:none;}
+  .ef::after{animation:none;display:none;}
+}
+</style>
 </head>
 <body>
 
@@ -1100,18 +1215,6 @@ img,video,canvas{max-width:100%;}
           <a href="https://www.blackstarpremium.com/" target="_blank" class="plink">View Project →</a>
         </div>
       </div>
-
-      <div class="pcard su d2">
-        <div class="pthumb" style="background:linear-gradient(135deg,#000080,#D4AF37);display:flex;align-items:center;justify-content:center;">
-          <div style="font-size:3.4rem;line-height:1;filter:drop-shadow(0 6px 18px rgba(0,0,0,.45));">👓</div>
-        </div>
-        <div class="pbody">
-          <div class="pcat">Web Design · Healthcare</div>
-          <h3>Eye Care Practice Website</h3>
-          <p>Full website design and booking flow for an eye care centre in New York, with online payment built in.</p>
-          <a href="https://www.eyedealnyc.com/" target="_blank" class="plink">View Project →</a>
-        </div>
-      </div>
     </div>
   </div>
 </section>
@@ -1357,7 +1460,7 @@ document.getElementById('gtop').addEventListener('click',()=>{
 });
 
 
-const roles=['AI Automation Developer 🤖','WhatsApp Bot Builder 💬','AI Agent Developer 🧠','Node.js Developer 🔧','Dashboard & CRM Builder 📊','Full-Stack Developer 💻'];
+const roles=['AI Automation Developer','WhatsApp Bot Builder','AI Agent Developer','Node.js Developer','Dashboard & CRM Builder','Full-Stack Developer'];
 let ri=0,ci=0,del=false;
 const roleEl=document.getElementById('hRole');
 function typeIt(){
@@ -1606,6 +1709,20 @@ function sendChat(){
   document.querySelectorAll('.chbtns').forEach(el=>el.remove());
   setTimeout(()=>chatLogic(txt),400);
 }
+
+/* ── cursor glow on cards ── */
+(function(){
+  if(window.matchMedia('(hover:none)').matches)return;
+  const sel='.scard,.pcard,.dmcard,.ccard';
+  document.addEventListener('mousemove',e=>{
+    const c=e.target.closest&&e.target.closest(sel);
+    if(!c)return;
+    const r=c.getBoundingClientRect();
+    c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+    c.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+  },{passive:true});
+})();
 </script>
+
 </body>
 </html>
