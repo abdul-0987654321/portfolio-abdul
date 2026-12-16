@@ -899,6 +899,89 @@ body::after{
 }
 @media(prefers-reduced-motion:reduce){#curGlow,#curDot{display:none;}}
 </style>
+
+<style id="sections">
+/* HOW IT WORKS */
+.hwgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+@media(max-width:960px){.hwgrid{grid-template-columns:1fr 1fr;}}
+@media(max-width:600px){.hwgrid{grid-template-columns:1fr;}}
+.hwstep{
+  position:relative;background:var(--bg2);border:1px solid var(--bord2);border-radius:var(--r);
+  padding:30px 24px 28px;transition:transform .4s var(--ease),border-color .4s,box-shadow .4s;
+}
+.hwstep:hover{transform:translateY(-6px);border-color:rgba(212,175,55,.3);box-shadow:0 20px 46px rgba(0,0,0,.5);}
+.hwn{
+  font-family:var(--fm);font-size:.72rem;letter-spacing:.14em;color:var(--gold);
+  border:1px solid var(--bord);background:rgba(212,175,55,.07);border-radius:30px;
+  padding:5px 13px;display:inline-block;margin-bottom:16px;
+}
+.hwstep h3{font-family:var(--fh);font-size:1.32rem;font-weight:700;margin-bottom:9px;}
+.hwstep p{color:var(--muted2);font-size:.9rem;line-height:1.75;}
+
+/* WHY CUSTOM */
+.whywrap{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+@media(max-width:860px){.whywrap{grid-template-columns:1fr;}}
+.whybox{background:var(--bg2);border:1px solid var(--bord2);border-radius:var(--r);padding:32px 28px;}
+.whybox.good{border-color:rgba(212,175,55,.26);}
+.whybox h3{font-family:var(--fh);font-size:1.45rem;margin-bottom:16px;}
+.whybox.good h3{color:var(--gold);}
+.whylist{list-style:none;display:flex;flex-direction:column;gap:12px;}
+.whylist li{display:flex;gap:11px;font-size:.92rem;color:var(--muted2);line-height:1.65;}
+.whylist li span{flex-shrink:0;font-size:.95rem;}
+
+/* PRICING */
+.prnote{font-size:.86rem;color:var(--muted);margin-top:26px;line-height:1.8;}
+.prgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:46px;}
+@media(max-width:960px){.prgrid{grid-template-columns:1fr 1fr;}}
+@media(max-width:620px){.prgrid{grid-template-columns:1fr;}}
+.prcard{
+  background:var(--bg2);border:1px solid var(--bord2);border-radius:var(--r);padding:26px 24px;
+  transition:transform .4s var(--ease),border-color .4s,box-shadow .4s;
+}
+.prcard:hover{transform:translateY(-5px);border-color:rgba(212,175,55,.32);box-shadow:0 18px 44px rgba(0,0,0,.5);}
+.prcard h3{font-size:1.02rem;font-weight:600;margin-bottom:6px;color:var(--text);}
+.prcard .prd{font-size:.84rem;color:var(--muted);line-height:1.6;margin-bottom:16px;}
+.prp{font-family:var(--fh);font-size:1.9rem;font-weight:700;color:var(--gold);}
+.prp small{font-family:var(--fb);font-size:.72rem;color:var(--muted);font-weight:400;display:block;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px;}
+.prsub{font-family:var(--fm);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 20px;}
+.mgrid{display:grid;grid-template-columns:1fr 1.6fr;gap:18px;}
+@media(max-width:860px){.mgrid{grid-template-columns:1fr;}}
+.mcard{background:var(--bg2);border:1px solid var(--bord2);border-radius:var(--r);padding:30px 26px;}
+.mcard.feat{border-color:rgba(212,175,55,.3);background:linear-gradient(160deg,rgba(212,175,55,.05),var(--bg2) 55%);}
+.mcard h3{font-family:var(--fh);font-size:1.35rem;margin-bottom:6px;}
+.mcard .mdesc{font-size:.88rem;color:var(--muted2);line-height:1.7;margin-bottom:20px;}
+.mprice{font-family:var(--fh);font-size:2.5rem;font-weight:700;color:var(--gold);line-height:1;}
+.mprice span{font-family:var(--fb);font-size:.82rem;color:var(--muted);font-weight:400;}
+.mtiers{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:20px;}
+@media(max-width:620px){.mtiers{grid-template-columns:1fr 1fr;}}
+.mtier{
+  text-align:center;background:rgba(255,255,255,.02);border:1px solid var(--bord2);
+  border-radius:12px;padding:14px 8px;transition:border-color .3s,background .3s,transform .3s var(--ease);
+}
+.mtier:hover{border-color:rgba(212,175,55,.35);background:rgba(212,175,55,.06);transform:translateY(-3px);}
+.mtier b{display:block;font-family:var(--fh);font-size:1.5rem;color:var(--gold);line-height:1.1;}
+.mtier i{display:block;font-style:normal;font-family:var(--fm);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:5px;}
+.minc{list-style:none;display:flex;flex-wrap:wrap;gap:9px 18px;margin-top:20px;}
+.minc li{font-size:.85rem;color:var(--muted2);display:flex;gap:7px;}
+
+/* FAQ */
+.faq{max-width:900px;}
+.faqi{border-bottom:1px solid var(--bord2);}
+.faqq{
+  width:100%;background:none;border:none;color:var(--text);text-align:left;cursor:pointer;
+  font-family:var(--fb);font-size:1.02rem;font-weight:500;padding:22px 42px 22px 0;position:relative;
+  transition:color .25s;
+}
+.faqq:hover{color:var(--gold);}
+.faqq::after{
+  content:'+';position:absolute;right:8px;top:50%;transform:translateY(-50%);
+  color:var(--gold);font-size:1.4rem;font-weight:300;transition:transform .35s var(--ease);
+}
+.faqi.open .faqq::after{transform:translateY(-50%) rotate(45deg);}
+.faqa{max-height:0;overflow:hidden;transition:max-height .45s var(--ease);}
+.faqa p{color:var(--muted2);font-size:.93rem;line-height:1.85;padding:0 30px 24px 0;}
+.faqi.open .faqa{max-height:420px;}
+</style>
 </head>
 <body>
 
@@ -924,6 +1007,7 @@ body::after{
     <li><a href="#services">Services</a></li>
     <li><a href="#expertise">Skills</a></li>
     <li><a href="#demos">Live Demos</a></li>
+    <li><a href="#pricing">Pricing</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -1081,6 +1165,96 @@ body::after{
     </div>
   </div>
 </section>
+
+<!-- ═══ HOW IT WORKS ═══ -->
+<section class="sw" id="process">
+  <div class="si">
+    <p class="tag fu">How It Works</p>
+    <h2 class="sh fu d1">From Message to <em>Live System</em></h2>
+    <p class="sdesc fu d2">No long sales process. Most projects go from first message to running system in one to three weeks.</p>
+    <div class="hwgrid">
+      <div class="hwstep su d1"><div class="hwn">STEP 01</div><h3>You tell me the problem</h3><p>Message me on WhatsApp or send the form. Tell me what is eating your time — you do not need to know the technical solution.</p></div>
+      <div class="hwstep su d2"><div class="hwn">STEP 02</div><h3>Fixed price and timeline</h3><p>I come back with exactly what will be built, what it will cost and when it will be ready. One fixed price, no hourly billing, no surprises later.</p></div>
+      <div class="hwstep su d3"><div class="hwn">STEP 03</div><h3>I build and test it</h3><p>Half upfront, half on delivery. Everything is tested on my side first — you only see it once it actually works.</p></div>
+      <div class="hwstep su d1"><div class="hwn">STEP 04</div><h3>Handover and support</h3><p>You get the system running on your own number and accounts, with a walkthrough. Monthly support keeps it online and fixed if anything breaks.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHY CUSTOM CODE ═══ -->
+<section class="sw" id="why">
+  <div class="si">
+    <p class="tag fu">Why It Lasts</p>
+    <h2 class="sh fu d1">Custom Code, Not <em>Drag and Drop</em></h2>
+    <p class="sdesc fu d2">Most automation sold today is a no-code workflow stitched together in a tool. It works until your business does something the tool did not expect.</p>
+    <div class="whywrap">
+      <div class="whybox fl">
+        <h3>No-code workflow tools</h3>
+        <ul class="whylist">
+          <li><span>✕</span><div>You pay the tool a monthly fee forever, on top of the build.</div></li>
+          <li><span>✕</span><div>Limited to the blocks the tool gives you — anything unusual cannot be done.</div></li>
+          <li><span>✕</span><div>Slows down or breaks as volume grows.</div></li>
+          <li><span>✕</span><div>If the tool changes its pricing or shuts down, your system goes with it.</div></li>
+        </ul>
+      </div>
+      <div class="whybox good fr d1">
+        <h3>Custom Node.js, built for you</h3>
+        <ul class="whylist">
+          <li><span style="color:var(--gold)">✓</span><div>Built exactly around how your business works, not around a template.</div></li>
+          <li><span style="color:var(--gold)">✓</span><div>No third-party tool fees — it runs on your own server and your own number.</div></li>
+          <li><span style="color:var(--gold)">✓</span><div>Anything can be added later: a new step, a new channel, a new rule.</div></li>
+          <li><span style="color:var(--gold)">✓</span><div>The code is yours. You are not locked to any platform, or to me.</div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRICING ═══ -->
+<section class="sw" id="pricing">
+  <div class="si">
+    <p class="tag fu">Pricing</p>
+    <h2 class="sh fu d1">Clear Prices, <em>No Surprises</em></h2>
+    <p class="sdesc fu d2">A one-time build price, plus a small monthly fee to keep it running. You see both before you commit.</p>
+
+    <p class="prsub fu">One-time build</p>
+    <div class="prgrid">
+      <div class="prcard su d1"><h3>WhatsApp Chatbot</h3><div class="prd">Auto-replies, menus, business hours, FAQ answers on your own number.</div><div class="prp"><small>Starting from</small>$150</div></div>
+      <div class="prcard su d2"><h3>Ordering &amp; Payment Bot</h3><div class="prd">Full ordering flow, stock, reservations, payment verification and an owner dashboard.</div><div class="prp"><small>Starting from</small>$300</div></div>
+      <div class="prcard su d3"><h3>AI Agent</h3><div class="prd">Trained on your business, understands real questions, works across WhatsApp, Instagram and SMS.</div><div class="prp"><small>Starting from</small>$300</div></div>
+      <div class="prcard su d1"><h3>Content Automation</h3><div class="prd">AI captions, automatic video creation and scheduled publishing to Instagram and TikTok.</div><div class="prp"><small>Starting from</small>$250</div></div>
+      <div class="prcard su d2"><h3>Dashboard or CRM</h3><div class="prd">Custom admin panel for your leads, orders and payments, built around your workflow.</div><div class="prp"><small>Starting from</small>$200</div></div>
+      <div class="prcard su d3"><h3>Website or Web App</h3><div class="prd">Responsive site in Node.js or React, including e-commerce and payment integration.</div><div class="prp"><small>Starting from</small>$150</div></div>
+    </div>
+
+    <p class="prsub fu">Monthly running cost</p>
+    <div class="mgrid">
+      <div class="mcard fl">
+        <h3>Hosting Only</h3>
+        <div class="mdesc">Your bot stays online on your own WhatsApp number. Server, hosting and unlimited messages — no per-message charges.</div>
+        <div class="mprice">$25 <span>/ month</span></div>
+      </div>
+      <div class="mcard feat fr d1">
+        <h3>Hosting + Support</h3>
+        <div class="mdesc">Everything above, plus maintenance, fixes and small changes whenever you need them. The longer you commit, the lower the rate.</div>
+        <div class="mtiers">
+          <div class="mtier"><b>$40</b><i>Monthly</i></div>
+          <div class="mtier"><b>$37</b><i>3 months</i></div>
+          <div class="mtier"><b>$35</b><i>6 months</i></div>
+          <div class="mtier"><b>$33</b><i>1 year</i></div>
+        </div>
+        <ul class="minc">
+          <li><span style="color:var(--gold)">✓</span>Server &amp; hosting</li>
+          <li><span style="color:var(--gold)">✓</span>Bug fixes</li>
+          <li><span style="color:var(--gold)">✓</span>Small changes</li>
+          <li><span style="color:var(--gold)">✓</span>Direct WhatsApp support</li>
+        </ul>
+      </div>
+    </div>
+    <p class="prnote fu">Payment is 50% to start and 50% on delivery. Prices are starting points — the exact figure depends on your flow, and you get it in writing before anything begins.</p>
+  </div>
+</section>
+
 
 <!-- ═══════════════════════ REVIEWS ═══════════════════════ -->
 <section class="sw" id="reviews">
@@ -1240,6 +1414,24 @@ body::after{
   </div>
 </section>
 
+
+<!-- ═══ FAQ ═══ -->
+<section class="sw" id="faq">
+  <div class="si">
+    <p class="tag fu">Questions</p>
+    <h2 class="sh fu d1">Before You <em>Ask</em></h2>
+    <div class="faq fu d2">
+      <div class="faqi"><button class="faqq">How long does a project take?</button><div class="faqa"><p>A straightforward WhatsApp bot is usually ready in a few days. A full system with payments, a dashboard and AI replies is normally one to three weeks. You get the exact timeline with your quote, before you pay anything.</p></div></div>
+      <div class="faqi"><button class="faqq">What do you need from me to start?</button><div class="faqa"><p>A short description of how your customers contact you today and what you want to happen automatically. For a WhatsApp bot I also need the number it will run on. That is all — I handle the technical side.</p></div></div>
+      <div class="faqi"><button class="faqq">Do I need the official WhatsApp Business API?</button><div class="faqa"><p>No. I set it up on your normal WhatsApp number, so there is no approval process, no template rules and no per-message charges. If you prefer the official API later, the system can be moved over.</p></div></div>
+      <div class="faqi"><button class="faqq">Who owns the code?</button><div class="faqa"><p>You do. It is delivered to your own repository and runs on your own accounts. You are not locked to any platform, and you are not locked to me.</p></div></div>
+      <div class="faqi"><button class="faqq">What if something breaks later?</button><div class="faqa"><p>That is what the monthly support plan covers — I keep it online and fix anything that stops working, plus small changes when your business changes. Without a plan, fixes are quoted separately.</p></div></div>
+      <div class="faqi"><button class="faqq">How does payment work?</button><div class="faqa"><p>50% to start and 50% once it is delivered and working. International payments are handled through Payoneer or bank transfer.</p></div></div>
+      <div class="faqi"><button class="faqq">Where are you based and when are you available?</button><div class="faqa"><p>I work from Pakistan (GMT+5) and reply within 24 hours, usually much faster. I work with clients across Europe, the UK, the US and the Gulf, and calls are in English.</p></div></div>
+    </div>
+  </div>
+</section>
+
 <!-- ═══════════════════════ CONTACT ═══════════════════════ -->
 <section class="sw" id="contact">
   <div class="si">
@@ -1361,6 +1553,8 @@ body::after{
         <li><a href="#services">Services</a></li>
         <li><a href="#expertise">Skills</a></li>
         <li><a href="#demos">Live Demos</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -1691,7 +1885,7 @@ function chatLogic(t){
       [{l:'\ud83d\udce7 Get a Quote',v:'contact'},{l:'\ud83c\udfe0 Main Menu',v:'home'}]);
   }
   else if(t==='pricing'||t.includes('price')||t.includes('cost')||t.includes('rate')||t.includes('how much')){
-    botMsg('\ud83d\udcb0 <strong>Pricing</strong><br>Every automation is different, so I quote a fixed price per project rather than an hourly rate \u2014 no surprises later.<br><br>Tell me what you need automated and I will send you a price and a timeline within 24 hours.',
+    botMsg('\ud83d\udcb0 <strong>Pricing</strong><br>One-time build, starting from:<br><br>\ud83d\udcac WhatsApp chatbot \u2014 <strong style="color:var(--gold)">$150</strong><br>\ud83d\udce6 Ordering &amp; payment bot \u2014 <strong style="color:var(--gold)">$300</strong><br>\ud83e\udd16 AI agent \u2014 <strong style="color:var(--gold)">$300</strong><br>\ud83d\udce3 Content automation \u2014 <strong style="color:var(--gold)">$250</strong><br>\ud83d\udcca Dashboard or CRM \u2014 <strong style="color:var(--gold)">$200</strong><br>\ud83c\udf10 Website \u2014 <strong style="color:var(--gold)">$150</strong><br><br>Monthly: hosting only <strong style="color:var(--gold)">$25</strong>, hosting + support from <strong style="color:var(--gold)">$33</strong>.<br><br><a href="#pricing" style="color:var(--gold)" onclick="toggleChat()">\ud83d\udc49 See full pricing</a>',
       [{l:'\ud83d\udce7 Send Inquiry',v:'contact'},{l:'\u25b6\ufe0f See a Demo',v:'demo'},{l:'\ud83c\udfe0 Main Menu',v:'home'}]);
   }
   else if(t==='portfolio'||t.includes('work')||t.includes('project')){
@@ -1764,7 +1958,17 @@ function sendChat(){
     requestAnimationFrame(loop);
   })();
 })();
+
+/* -- faq accordion -- */
+document.querySelectorAll('.faqq').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const item=b.parentElement, open=item.classList.contains('open');
+    document.querySelectorAll('.faqi.open').forEach(i=>i.classList.remove('open'));
+    if(!open)item.classList.add('open');
+  });
+});
 </script>
+
 
 
 </body>
